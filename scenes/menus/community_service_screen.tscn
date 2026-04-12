@@ -1,7 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://community_service_01"]
+[gd_scene format=3 uid="uid://67sm44u8aoe2"]
 
-[ext_resource type="Script" path="res://scripts/community_service_screen.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d0yahfecyhx8m" path="res://scripts/community_service_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cn73xc80hxxqh" path="res://scenes/props/row_of_daffodil_plants.png" id="2_2ucmp"]
 [ext_resource type="Texture2D" uid="uid://2us16ikdxggi" path="res://entities/player/chara-hero.png" id="2_hero"]
+[ext_resource type="Texture2D" uid="uid://b3180unhsi4oc" path="res://scenes/props/watering-can.png" id="3_q33pr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk_frame"]
 atlas = ExtResource("2_hero")
@@ -57,16 +59,16 @@ _data = {
 &"community_service": SubResource("Animation_walk")
 }
 
-[node name="CommunityServiceScreen" type="Node2D"]
+[node name="CommunityServiceScreen" type="Node2D" unique_id=413586607]
 script = ExtResource("1_script")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1659686466]
 position = Vector2(800, 450)
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=362704169]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="Background"]
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=2046086017]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -78,32 +80,80 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08, 0.08, 0.1, 1)
 
-[node name="Stage" type="Node2D" parent="."]
+[node name="Stage" type="Node2D" parent="." unique_id=690915713]
 position = Vector2(800, 450)
 
-[node name="GrassArea" type="Polygon2D" parent="Stage"]
+[node name="GrassArea" type="Polygon2D" parent="Stage" unique_id=278462848]
 z_index = -1
 color = Color(0.22, 0.42, 0.2, 1)
 polygon = PackedVector2Array(-900, -180, 900, -180, 900, 280, -900, 280)
 
-[node name="PlayerSprite" type="AnimatedSprite2D" parent="Stage"]
+[node name="flowers" type="Sprite2D" parent="Stage/GrassArea" unique_id=98259732]
+z_index = 5
+texture_repeat = 2
+position = Vector2(-739, 130)
+scale = Vector2(0.22862454, 0.22862454)
+texture = ExtResource("2_2ucmp")
+
+[node name="flowers2" type="Sprite2D" parent="Stage/GrassArea" unique_id=399681464]
+z_index = 5
+texture_repeat = 2
+position = Vector2(-418, 130)
+scale = Vector2(0.22862454, 0.22862454)
+texture = ExtResource("2_2ucmp")
+
+[node name="flowers3" type="Sprite2D" parent="Stage/GrassArea" unique_id=1193789584]
+z_index = 5
+texture_repeat = 2
+position = Vector2(-83, 130)
+scale = Vector2(0.22862454, 0.22862454)
+texture = ExtResource("2_2ucmp")
+
+[node name="flowers4" type="Sprite2D" parent="Stage/GrassArea" unique_id=118717877]
+z_index = 5
+texture_repeat = 2
+position = Vector2(245, 130)
+scale = Vector2(0.22862454, 0.22862454)
+texture = ExtResource("2_2ucmp")
+
+[node name="flowers5" type="Sprite2D" parent="Stage/GrassArea" unique_id=1384933750]
+z_index = 5
+texture_repeat = 2
+position = Vector2(565, 130)
+scale = Vector2(0.22862454, 0.22862454)
+texture = ExtResource("2_2ucmp")
+
+[node name="flowers6" type="Sprite2D" parent="Stage/GrassArea" unique_id=633761066]
+z_index = 5
+texture_repeat = 2
+position = Vector2(781.0001, 130)
+scale = Vector2(0.22862454, 0.22862454)
+texture = ExtResource("2_2ucmp")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="Stage" unique_id=1904531730]
 z_index = 1
 position = Vector2(-580, 50)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_placeholder")
+animation = &"walk-right"
 
-[node name="Guard1" type="Sprite2D" parent="Stage"]
+[node name="WateringCan" type="Sprite2D" parent="Stage/PlayerSprite" unique_id=976002653]
+position = Vector2(16, 6.25)
+scale = Vector2(0.021236975, 0.021236977)
+texture = ExtResource("3_q33pr")
+
+[node name="Guard1" type="Sprite2D" parent="Stage" unique_id=628007653]
 position = Vector2(-400, -50)
 scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_guard")
 
-[node name="Guard2" type="Sprite2D" parent="Stage"]
+[node name="Guard2" type="Sprite2D" parent="Stage" unique_id=583358041]
 position = Vector2(200, -50)
 scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_guard")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1152787379]
 libraries/ = SubResource("AnimationLibrary_main")
-autoplay = "community_service"
+autoplay = &"community_service"
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
